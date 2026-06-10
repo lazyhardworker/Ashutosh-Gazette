@@ -1,49 +1,399 @@
 ---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const featured = posts[0];
+const secondary = posts.slice(1, 3);
+const remaining = posts.slice(3);
 ---
 
 <!doctype html>
 <html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This template
-				serves as a lightweight, minimally-styled starting point for anyone looking to build a personal
-				website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to
-				<a href="https://docs.astro.build/">read the docs</a>
-				or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a>
-				by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
+  <head>
+    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+  </head>
+  <body>
+    <Header />
+
+    <main id="main-content">
+      <div class="container">
+
+        <!-- ══ HERO SECTION ══ -->
+        {featured && (
+          <section class="hero-section" aria-label="Featured story">
+            <div class="section-label-row">
+              <span class="section-label">Featured</span>
+              <div class="section-rule"></div>
+            </div>
+
+            <div class="hero-grid">
+              <article class="hero-article">
+                <a href={`/blog/${featured.id}/`} class="hero-link" aria-label={`Read: ${featured.data.title}`}>
+                  {featured.data.heroImage && (
+                    <div class="hero-image-wrap">
+                      <Image
+                        width={900}
+                        height={520}
+                        src={featured.data.heroImage}
+                        alt={featured.data.title}
+                        class="hero-image"
+                      />
+                    </div>
+                  )}
+                </a>
+
+                <div class="hero-content">
+                  <span class="category-tag">Culture &amp; Ideas</span>
+                  <h1 class="hero-title">
+                    <a href={`/blog/${featured.id}/`}>{featured.data.title}</a>
+                  </h1>
+                  <p class="hero-description">{featured.data.description}</p>
+                  <div class="article-meta">
+                    <FormattedDate date={featured.data.pubDate} />
+                    <span class="meta-dot">·</span>
+                    <span class="read-time">6 min read</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Secondary stories stacked -->
+              <div class="hero-sidebar">
+                {secondary.map((post) => (
+                  <article class="sidebar-article">
+                    <span class="category-tag">Society</span>
+                    <h3 class="sidebar-title">
+                      <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+                    </h3>
+                    <p class="sidebar-desc">{post.data.description}</p>
+                    <div class="article-meta">
+                      <FormattedDate date={post.data.pubDate} />
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        <!-- Divider -->
+        <hr class="section-divider" />
+
+        <!-- ══ MORE STORIES ══ -->
+        {remaining.length > 0 && (
+          <section class="more-stories" aria-label="More stories">
+            <div class="section-label-row">
+              <span class="section-label">More Stories</span>
+              <div class="section-rule"></div>
+            </div>
+
+            <div class="stories-grid">
+              {remaining.map((post) => (
+                <article class="story-card">
+                  {post.data.heroImage && (
+                    <a href={`/blog/${post.id}/`} class="card-image-link" tabindex="-1" aria-hidden="true">
+                      <div class="card-image-wrap">
+                        <Image
+                          width={480}
+                          height={280}
+                          src={post.data.heroImage}
+                          alt=""
+                          class="card-image"
+                        />
+                      </div>
+                    </a>
+                  )}
+                  <div class="card-content">
+                    <span class="category-tag">Arts &amp; Letters</span>
+                    <h3 class="card-title">
+                      <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+                    </h3>
+                    <p class="card-desc">{post.data.description}</p>
+                    <div class="article-meta">
+                      <FormattedDate date={post.data.pubDate} />
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <!-- ══ ALL POSTS fallback if only a few ══ -->
+        {posts.length === 0 && (
+          <div class="empty-state">
+            <p>No stories published yet. Check back soon.</p>
+          </div>
+        )}
+
+      </div>
+    </main>
+
+    <Footer />
+  </body>
 </html>
+
+<style>
+  /* ---- Section labels ---- */
+  .section-label-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #b22222;
+    white-space: nowrap;
+  }
+
+  .section-rule {
+    flex: 1;
+    height: 1px;
+    background: #d9d5ce;
+  }
+
+  .section-divider {
+    border: none;
+    border-top: 1px solid #d9d5ce;
+    margin: 3.5rem 0;
+  }
+
+  /* ---- HERO ---- */
+  .hero-section {
+    padding: 2.5rem 0 0;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  /* Main hero article */
+  .hero-article {}
+
+  .hero-link { display: block; }
+
+  .hero-image-wrap {
+    overflow: hidden;
+    margin-bottom: 1.4rem;
+  }
+
+  .hero-image {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .hero-image-wrap:hover .hero-image {
+    transform: scale(1.025);
+  }
+
+  .hero-content {}
+
+  .hero-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    line-height: 1.12;
+    margin: 0.3em 0 0.5em;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-title a {
+    color: #121212;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .hero-title a:hover { color: #b22222; }
+
+  .hero-description {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #444;
+    margin: 0 0 1rem;
+    max-width: 520px;
+  }
+
+  /* Sidebar secondary articles */
+  .hero-sidebar {
+    border-left: 1px solid #d9d5ce;
+    padding-left: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .sidebar-article {
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #d9d5ce;
+  }
+
+  .sidebar-article:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .sidebar-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0.3em 0 0.4em;
+  }
+
+  .sidebar-title a {
+    color: #121212;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .sidebar-title a:hover { color: #b22222; }
+
+  .sidebar-desc {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: #666;
+    margin: 0 0 0.6rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ---- Article meta ---- */
+  .article-meta {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    color: #999;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    letter-spacing: 0.02em;
+  }
+
+  .meta-dot { color: #ccc; }
+  .read-time {}
+
+  /* ---- MORE STORIES GRID ---- */
+  .more-stories {
+    margin-bottom: 5rem;
+  }
+
+  .stories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem 2rem;
+  }
+
+  .story-card {}
+
+  .card-image-link { display: block; }
+
+  .card-image-wrap {
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+
+  .card-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .card-image-wrap:hover .card-image {
+    transform: scale(1.03);
+  }
+
+  .card-content {}
+
+  .card-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0.3em 0 0.45em;
+  }
+
+  .card-title a {
+    color: #121212;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .card-title a:hover { color: #b22222; }
+
+  .card-desc {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: #666;
+    margin: 0 0 0.6rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ---- Empty state ---- */
+  .empty-state {
+    text-align: center;
+    padding: 5rem 0;
+    color: #999;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-style: italic;
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: 1fr 280px;
+      gap: 2rem;
+    }
+
+    .stories-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-sidebar {
+      border-left: none;
+      border-top: 1px solid #d9d5ce;
+      padding-left: 0;
+      padding-top: 2rem;
+    }
+
+    .hero-image {
+      height: 260px;
+    }
+
+    .stories-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

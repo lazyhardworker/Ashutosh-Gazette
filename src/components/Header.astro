@@ -1,85 +1,520 @@
 ---
-import { SITE_TITLE } from '../consts';
+import { SITE_TITLE, SITE_TAGLINE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
 ---
 
-<header>
-	<nav>
-		<h2><a href="/">{SITE_TITLE}</a></h2>
-		<div class="internal-links">
-			<HeaderLink href="/">Home</HeaderLink>
-			<HeaderLink href="/blog">Blog</HeaderLink>
-			<HeaderLink href="/about">About</HeaderLink>
-		</div>
-		<div class="social-links">
-			<a href="https://m.webtoo.ls/@astro" target="_blank">
-				<span class="sr-only">Follow Astro on Mastodon</span>
-				<svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32"
-					><path
-						fill="currentColor"
-						d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z"
-					></path></svg
-				>
-			</a>
-			<a href="https://twitter.com/astrodotbuild" target="_blank">
-				<span class="sr-only">Follow Astro on Twitter</span>
-				<svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32"
-					><path
-						fill="currentColor"
-						d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z"
-					></path></svg
-				>
-			</a>
-			<a href="https://github.com/withastro/astro" target="_blank">
-				<span class="sr-only">Go to Astro's GitHub repo</span>
-				<svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32"
-					><path
-						fill="currentColor"
-						d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"
-					></path></svg
-				>
-			</a>
-		</div>
-	</nav>
-</header>
-<style>
-	header {
-		margin: 0;
-		padding: 0 1em;
-		background: white;
-		box-shadow: 0 2px 8px rgba(var(--black), 5%);
-	}
-	h2 {
-		margin: 0;
-		font-size: 1em;
-	}
+<header class="site-header" id="site-header">
+  <!-- Top thin rule -->
+  <div class="header-top-bar"></div>
 
-	h2 a,
-	h2 a.active {
-		text-decoration: none;
-	}
-	nav {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-	}
-	nav a {
-		padding: 1em 0.5em;
-		color: var(--black);
-		border-bottom: 4px solid transparent;
-		text-decoration: none;
-	}
-	nav a.active {
-		text-decoration: none;
-		border-bottom-color: var(--accent);
-	}
-	.social-links,
-	.social-links a {
-		display: flex;
-	}
-	@media (max-width: 720px) {
-		.social-links {
-			display: none;
-		}
-	}
+  <!-- Nameplate -->
+  <div class="nameplate-wrapper">
+    <div class="container nameplate-inner">
+      <div class="nameplate-left">
+        <span class="edition-label">Est. 2024</span>
+      </div>
+
+      <div class="nameplate-center">
+        <h1 class="site-name">{SITE_TITLE}</h1>
+        <p class="site-tagline">{SITE_TAGLINE}</p>
+      </div>
+
+      <div class="nameplate-right">
+        <time class="header-date" id="header-date"></time>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thick rule divider -->
+  <div class="container">
+    <div class="header-rule-thick"></div>
+  </div>
+
+  <!-- Navigation bar -->
+  <nav class="nav-bar" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <ul class="nav-links" role="list">
+        <li><HeaderLink href="/">Home</HeaderLink></li>
+        <li><HeaderLink href="/blog">All Stories</HeaderLink></li>
+        <li><HeaderLink href="/about">About</HeaderLink></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="search-btn" aria-label="Search" id="search-toggle">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Search Drawer overlay -->
+  <div class="search-drawer" id="search-drawer" aria-hidden="true">
+    <div class="container search-drawer-inner">
+      <div class="search-field-wrapper">
+        <svg class="search-field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="search-input" placeholder="Search the archives..." aria-label="Search site" autocomplete="off" />
+        <button id="search-close" class="search-close-btn" aria-label="Close search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="search-results-container">
+        <div class="search-results" id="search-results" role="region" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thin rule below nav -->
+  <div class="container">
+    <div class="header-rule-thin"></div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--paper);
+    position: relative;
+    z-index: 100;
+  }
+
+  .header-top-bar {
+    height: 3px;
+    background: #121212;
+  }
+
+  /* ---- Nameplate ---- */
+  .nameplate-wrapper {
+    padding: 1.5rem 0 0.8rem;
+  }
+
+  .nameplate-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .nameplate-left {
+    display: flex;
+    align-items: center;
+  }
+
+  .edition-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #999;
+  }
+
+  .nameplate-center {
+    text-align: center;
+  }
+
+  .site-logo {
+  height: 2.5rem;
+  width: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--ink);
+  text-decoration: none;
+  display: block;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+  transition: opacity 0.2s;
+}
+
+.footer-logo img {
+  height: 2rem;
+  width: auto;
+}
+
+  .site-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 900;
+    color: #121212;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    text-decoration: none;
+    display: block;
+    transition: opacity 0.2s ease;
+  }
+
+  .site-name:hover { opacity: 0.75; color: #121212; }
+
+  .site-tagline {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #888;
+    margin: 0.4em 0 0;
+  }
+
+  .nameplate-right {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .header-date {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.68rem;
+    color: #999;
+    letter-spacing: 0.02em;
+    text-align: right;
+  }
+
+  /* ---- Rules ---- */
+  .header-rule-thick {
+    border-top: 3px solid #121212;
+    margin: 0.4rem 0 0;
+  }
+
+  .header-rule-thin {
+    border-top: 1px solid #d9d5ce;
+    margin: 0;
+  }
+
+  /* ---- Nav ---- */
+  .nav-bar {
+    padding: 0;
+    position: relative;
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 0.5rem;
+  }
+
+  .nav-links li a,
+  .nav-links li :global(a) {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #333;
+    text-decoration: none;
+    padding: 0.85rem 1.2rem;
+    display: inline-block;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+  }
+
+  .nav-links li :global(a:hover) {
+    color: #b22222;
+  }
+
+  .nav-links li :global(a.active) {
+    color: #121212;
+    border-bottom-color: #b22222;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+  }
+
+  .search-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: none;
+    border: none;
+    padding: 0.6rem 0.8rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #444;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .search-btn:hover {
+    color: #b22222;
+  }
+
+  /* ---- Search Drawer ---- */
+  .search-drawer {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #faf9f7;
+    border-top: 1px solid #d9d5ce;
+    border-bottom: 1px solid #d9d5ce;
+    padding: 1.5rem 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    z-index: 90;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.04);
+  }
+
+  .search-drawer.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .search-field-wrapper {
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid #121212;
+    padding-bottom: 0.5rem;
+    gap: 0.75rem;
+  }
+
+  .search-field-icon {
+    color: #121212;
+    flex-shrink: 0;
+  }
+
+  #search-input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.6rem;
+    font-style: italic;
+    color: #121212;
+    padding: 0;
+    outline: none;
+  }
+
+  #search-input::placeholder {
+    color: #bbb;
+  }
+
+  .search-close-btn {
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    padding: 0.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s;
+  }
+
+  .search-close-btn:hover {
+    color: #121212;
+  }
+
+  .search-results-container {
+    max-height: 320px;
+    overflow-y: auto;
+    margin-top: 0.5rem;
+  }
+
+  .search-results {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .search-results :global(.search-result-item) {
+    display: block;
+    padding: 1rem 0;
+    border-bottom: 1px solid #e8e4dd;
+    text-decoration: none;
+  }
+
+  .search-results :global(.search-result-item:last-child) {
+    border-bottom: none;
+  }
+
+  .search-results :global(.search-result-title) {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #121212;
+    margin: 0 0 0.25rem 0;
+    line-height: 1.2;
+    transition: color 0.2s;
+  }
+
+  .search-results :global(.search-result-item:hover .search-result-title) {
+    color: #b22222;
+  }
+
+  .search-results :global(.search-result-desc) {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 0.88rem;
+    color: #666;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .search-results :global(.search-no-results) {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-style: italic;
+    color: #999;
+    padding: 1.5rem 0 0.5rem;
+  }
+
+  /* ---- Mobile ---- */
+  @media (max-width: 768px) {
+    .nameplate-inner {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 0.3rem;
+    }
+
+    .nameplate-left,
+    .nameplate-right { display: none; }
+
+    .nav-inner {
+      justify-content: center;
+      padding-top: 0.2rem;
+      padding-bottom: 0.2rem;
+    }
+
+    .nav-links {
+      gap: 0;
+    }
+
+    .nav-links li :global(a) {
+      padding: 0.6rem 0.8rem;
+      font-size: 0.68rem;
+    }
+
+    .nav-actions { display: none; }
+  }
 </style>
+
+<script>
+  // Dynamic header date
+  const dateEl = document.getElementById('header-date');
+  if (dateEl) {
+    const now = new Date();
+    dateEl.textContent = now.toLocaleDateString('en-US', {
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+  }
+
+  // Interactive search logic
+  const searchToggle = document.getElementById('search-toggle');
+  const searchDrawer = document.getElementById('search-drawer');
+  const searchClose = document.getElementById('search-close');
+  const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
+  const searchResults = document.getElementById('search-results');
+
+  let postsData: Array<{ id: string; title: string; description: string; pubDate: string }> | null = null;
+
+  async function loadSearchIndex() {
+    if (postsData) return;
+    try {
+      const res = await fetch('/search-index.json');
+      postsData = await res.json();
+    } catch (err) {
+      console.error('Failed to load search index', err);
+    }
+  }
+
+  function openSearch() {
+    if (searchDrawer) {
+      searchDrawer.classList.add('is-open');
+      searchDrawer.setAttribute('aria-hidden', 'false');
+      loadSearchIndex();
+      setTimeout(() => searchInput?.focus(), 100);
+    }
+  }
+
+  function closeSearch() {
+    if (searchDrawer) {
+      searchDrawer.classList.remove('is-open');
+      searchDrawer.setAttribute('aria-hidden', 'true');
+      if (searchInput) searchInput.value = '';
+      if (searchResults) searchResults.innerHTML = '';
+    }
+  }
+
+  searchToggle?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (searchDrawer?.classList.contains('is-open')) {
+      closeSearch();
+    } else {
+      openSearch();
+    }
+  });
+
+  searchClose?.addEventListener('click', closeSearch);
+
+  // Close search on escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeSearch();
+    }
+  });
+
+  // Close search when clicking outside
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    if (searchDrawer?.classList.contains('is-open') && !searchDrawer.contains(target) && !searchToggle?.contains(target)) {
+      closeSearch();
+    }
+  });
+
+  // Simple live search filtering
+  searchInput?.addEventListener('input', () => {
+    if (!searchResults || !postsData) return;
+    const query = searchInput.value.trim().toLowerCase();
+    
+    if (query.length < 2) {
+      searchResults.innerHTML = '';
+      return;
+    }
+
+    const matches = postsData.filter(
+      (post) => post.title.toLowerCase().includes(query) || post.description.toLowerCase().includes(query)
+    );
+
+    if (matches.length === 0) {
+      searchResults.innerHTML = `<div class="search-no-results">No stories found for "${searchInput.value}"</div>`;
+      return;
+    }
+
+    searchResults.innerHTML = matches
+      .map(
+        (post) => `
+        <a href="/blog/${post.id}/" class="search-result-item">
+          <h4 class="search-result-title">${post.title}</h4>
+          <p class="search-result-desc">${post.description}</p>
+        </a>
+      `
+      )
+      .join('');
+  });
+</script>
