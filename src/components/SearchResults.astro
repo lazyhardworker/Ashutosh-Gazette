@@ -1,0 +1,26 @@
+---
+import { onMount } from "astro/client";
+---
+<div id="search-results" class="search-results"></div>
+<script is:inline>
+  onMount(async () => {
+    const { default: pagefind } = await import("pagefind");
+    const index = await pagefind({
+      element: "#search-results",
+    });
+    const input = document.getElementById("search-input");
+    if (!input) return;
+    input.addEventListener("input", async (e) => {
+      const query = e.target.value.trim();
+      if (query.length < 2) {
+        index.clear();
+        return;
+      }
+      const results = await index.search(query);
+      const container = document.getElementById("search-results");
+      container.innerHTML = results.results
+        .map(r => `<a href="${r.url}" class="search-result-item"><h4 class="search-result-title">${r.title}</h4></a>`)
+        .join("");
+    });
+  });
+</script>

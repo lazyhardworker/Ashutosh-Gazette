@@ -1,0 +1,61 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PortfolioSection from '../components/PortfolioSection.astro';
+import { SITE_TITLE } from '../consts';
+---
+<html lang="en">
+  <head>
+    <BaseHead title={`Portfolio – ${SITE_TITLE}`} description="Professional portfolio showcasing experience, projects, and skills." />
+    <style>
+      .portfolio-hero {
+        max-width: var(--prose-w);
+        margin: 3.5rem auto 0;
+        padding: 0 1.5rem;
+        text-align: center;
+      }
+
+      .portfolio-hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(2.2rem, 5vw, 3.4rem);
+        font-weight: 900;
+        color: var(--ink);
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        margin-bottom: 0.6rem;
+      }
+
+      .portfolio-hero .tagline {
+        font-family: var(--font-body);
+        font-size: 1.15rem;
+        font-style: italic;
+        color: var(--ink-mid);
+        line-height: 1.6;
+        max-width: 520px;
+        margin: 0 auto;
+      }
+
+      .portfolio-hero .hero-rule {
+        border: none;
+        border-top: 3px solid var(--ink);
+        width: 60px;
+        margin: 2rem auto;
+      }
+    </style>
+  </head>
+  <body>
+    <Header />
+    <main>
+      <div class="portfolio-hero fade-up">
+        <h1>Portfolio</h1>
+        <p class="tagline">A curated overview of my professional career, open-source work, and technical expertise.</p>
+        <hr class="hero-rule" />
+      </div>
+      <div class="container">
+        <PortfolioSection />
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>

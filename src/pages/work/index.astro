@@ -1,0 +1,225 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { SITE_TITLE } from '../../consts';
+
+// Get all projects, sorted by date (newest first)
+const projects = (await getCollection('projects')).sort(
+	(a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const pageTitle = 'Work';
+const pageDescription = 'A curated collection of projects exploring systems, algorithms, design, and creative technology.';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`${pageTitle} | ${SITE_TITLE}`} description={pageDescription} />
+		<style>
+			main {
+				background-color: var(--paper);
+				min-height: 100vh;
+				padding-bottom: 4rem;
+			}
+
+			.container {
+				max-width: 1200px;
+				margin: 0 auto;
+				padding: 0 1.5rem;
+			}
+
+			/* Page header */
+			.page-header {
+				max-width: var(--prose-w);
+				margin: 4rem auto 3rem;
+				text-align: center;
+				border-bottom: 1px solid var(--rule);
+				padding-bottom: 2rem;
+			}
+
+			.page-title {
+				font-family: var(--font-display);
+				font-size: clamp(2rem, 5vw, 3rem);
+				font-weight: 900;
+				color: var(--ink);
+				margin-bottom: 0.8rem;
+				letter-spacing: -0.02em;
+			}
+
+			.page-subtitle {
+				font-family: var(--font-body);
+				font-size: 1.1rem;
+				line-height: 1.6;
+				color: var(--ink-mid);
+				max-width: 600px;
+				margin: 0 auto;
+			}
+
+			/* Projects grid */
+			.projects-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+				gap: 2.5rem;
+				margin: 3rem 0;
+			}
+
+			.project-card {
+				display: flex;
+				flex-direction: column;
+				padding: 1.5rem;
+				background-color: var(--paper);
+				border: 1px solid var(--rule);
+				border-radius: 0;
+				transition: all var(--transition);
+				text-decoration: none;
+				color: inherit;
+			}
+
+			.project-card:hover {
+				border-color: var(--accent);
+				box-shadow: var(--shadow-card);
+			}
+
+			.project-card-categories {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5rem;
+				margin-bottom: 0.8rem;
+			}
+
+			.project-category {
+				display: inline-block;
+				font-family: var(--font-ui);
+				font-size: 0.65rem;
+				font-weight: 600;
+				letter-spacing: 0.1em;
+				text-transform: uppercase;
+				color: var(--accent);
+			}
+
+			.project-card-title {
+				font-family: var(--font-display);
+				font-size: 1.4rem;
+				font-weight: 700;
+				color: var(--ink);
+				margin-bottom: 0.6rem;
+				line-height: 1.3;
+				transition: color var(--transition);
+			}
+
+			.project-card:hover .project-card-title {
+				color: var(--accent);
+			}
+
+			.project-card-tagline {
+				font-family: var(--font-body);
+				font-size: 0.95rem;
+				line-height: 1.5;
+				color: var(--ink-mid);
+				margin-bottom: 1rem;
+				flex-grow: 1;
+			}
+
+			.project-card-description {
+				font-family: var(--font-body);
+				font-size: 0.9rem;
+				line-height: 1.6;
+				color: var(--ink-light);
+				margin-bottom: 1.2rem;
+			}
+
+			.project-card-date {
+				font-family: var(--font-ui);
+				font-size: 0.7rem;
+				text-transform: uppercase;
+				letter-spacing: 0.05em;
+				color: var(--ink-ghost);
+			}
+
+			/* Empty state */
+			.empty-state {
+				text-align: center;
+				padding: 4rem 1rem;
+				color: var(--ink-light);
+			}
+
+			.empty-state-title {
+				font-family: var(--font-display);
+				font-size: 1.5rem;
+				color: var(--ink);
+				margin-bottom: 0.5rem;
+			}
+
+			/* Responsive */
+			@media (max-width: 768px) {
+				.page-header {
+					margin: 2.5rem auto 2rem;
+					padding-bottom: 1.5rem;
+				}
+
+				.page-title {
+					font-size: 2rem;
+				}
+
+				.projects-grid {
+					grid-template-columns: 1fr;
+					gap: 2rem;
+				}
+			}
+		</style>
+	</head>
+
+	<body>
+		<Header />
+
+		<main>
+			<div class="container">
+				<header class="page-header">
+					<h1 class="page-title">{pageTitle}</h1>
+					<p class="page-subtitle">
+						{pageDescription}
+					</p>
+				</header>
+			</div>
+
+			<div class="container">
+				{projects.length > 0 ? (
+					<div class="projects-grid">
+						{projects.map((project) => (
+							<a href={`/work/${project.id}/`} class="project-card">
+								<div class="project-card-categories">
+									{project.data.categories.map((cat) => (
+										<span class="project-category">{cat}</span>
+									))}
+								</div>
+
+								<h2 class="project-card-title">{project.data.title}</h2>
+
+								<p class="project-card-tagline">{project.data.tagline}</p>
+
+								<p class="project-card-description">{project.data.description}</p>
+
+								<div class="project-card-date">
+									{new Date(project.data.date).toLocaleDateString('en-US', {
+										year: 'numeric',
+										month: 'short',
+									})}
+								</div>
+							</a>
+						))}
+					</div>
+				) : (
+					<div class="empty-state">
+						<p class="empty-state-title">Coming Soon</p>
+						<p>Projects will be featured here as they're completed.</p>
+					</div>
+				)}
+			</div>
+		</main>
+
+		<Footer />
+	</body>
+</html>

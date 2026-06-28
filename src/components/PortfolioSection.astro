@@ -1,0 +1,439 @@
+---
+import { RESUME_URL, LINKEDIN_URL, GITHUB_USERNAME } from '../consts';
+
+// Fetch GitHub repos at build/request time (server-side)
+interface Repo {
+  name: string;
+  html_url: string;
+  description: string | null;
+  stargazers_count: number;
+  language: string | null;
+  fork: boolean;
+}
+
+let repos: Repo[] = [];
+try {
+  const res = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=6&type=owner`);
+  if (res.ok) {
+    const data = await res.json();
+    repos = data
+      .filter((r: any) => !r.fork)
+      .slice(0, 6)
+      .map((r: any) => ({
+        name: r.name,
+        html_url: r.html_url,
+        description: r.description,
+        stargazers_count: r.stargazers_count,
+        language: r.language,
+        fork: r.fork,
+      }));
+  }
+} catch (e) {
+  console.error('Failed to load GitHub repos', e);
+}
+---
+
+<section class="portfolio-section" id="portfolio-content">
+  <!-- ═══ Resume ═══ -->
+  <div class="portfolio-block resume-block fade-up">
+    <div class="block-header">
+      <span class="block-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </span>
+      <h2 class="section-title">Résumé</h2>
+    </div>
+    <p class="block-desc">Download my latest résumé to learn more about my background and qualifications.</p>
+    <a class="resume-btn" href={RESUME_URL} target="_blank" rel="noopener noreferrer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download Résumé
+    </a>
+  </div>
+
+  <!-- ═══ LinkedIn ═══ -->
+  <div class="portfolio-block linkedin-block fade-up">
+    <div class="block-header">
+      <span class="block-icon linkedin-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </span>
+      <h2 class="section-title">LinkedIn</h2>
+    </div>
+    <p class="block-desc">Connect with me on LinkedIn to see my full professional history, recommendations, and certifications.</p>
+    <a class="linkedin-btn" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+      View LinkedIn Profile →
+    </a>
+  </div>
+
+  <!-- ═══ GitHub Projects ═══ -->
+  <div class="portfolio-block projects-block fade-up">
+    <div class="block-header">
+      <span class="block-icon github-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+      </span>
+      <h2 class="section-title">Projects</h2>
+    </div>
+    <p class="block-desc">Recent open-source work from my <a href={`https://github.com/${GITHUB_USERNAME}`} target="_blank" rel="noopener noreferrer">GitHub profile</a>.</p>
+
+    {repos.length > 0 ? (
+      <div class="repo-grid">
+        {repos.map((repo) => (
+          <a class="repo-card" href={repo.html_url} target="_blank" rel="noopener noreferrer">
+            <div class="repo-card-top">
+              <svg class="repo-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              <span class="repo-name">{repo.name}</span>
+            </div>
+            {repo.description && <p class="repo-desc">{repo.description}</p>}
+            <div class="repo-meta">
+              {repo.language && (
+                <span class="repo-lang">
+                  <span class="lang-dot"></span>
+                  {repo.language}
+                </span>
+              )}
+              <span class="repo-stars">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                {repo.stargazers_count}
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <p class="empty-state">Unable to load repositories. Visit my <a href={`https://github.com/${GITHUB_USERNAME}`} target="_blank" rel="noopener noreferrer">GitHub profile</a> directly.</p>
+    )}
+  </div>
+
+  <!-- ═══ Experience ═══ -->
+  <div class="portfolio-block experience-block fade-up">
+    <div class="block-header">
+      <span class="block-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      </span>
+      <h2 class="section-title">Experience</h2>
+    </div>
+    <p class="block-desc">
+      Visit my <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn profile</a> for a comprehensive view of my professional experience, including roles, responsibilities, and achievements.
+    </p>
+  </div>
+
+  <!-- ═══ Skills ═══ -->
+  <div class="portfolio-block skills-block fade-up">
+    <div class="block-header">
+      <span class="block-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </span>
+      <h2 class="section-title">Skills &amp; Technologies</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <h4 class="skill-cat-title">Languages</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">C++</span>
+          <span class="skill-tag">C</span>
+          <span class="skill-tag">PHP</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h4 class="skill-cat-title">Frameworks</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Astro</span>
+          <span class="skill-tag">Next.js</span>
+          <span class="skill-tag">React-Native</span>
+          <span class="skill-tag">Expo</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h4 class="skill-cat-title">Tools &amp; Platforms</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">AWS</span>
+          <span class="skill-tag">Linux</span>
+          <span class="skill-tag">VS Code</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ═══════════════════════════════════════
+     PORTFOLIO SECTION — Editorial Design
+     ═══════════════════════════════════════ */
+
+  .portfolio-section {
+    max-width: var(--prose-w);
+    margin: 0 auto;
+    padding: 2rem 0 4rem;
+  }
+
+  /* ── Section Blocks ── */
+  .portfolio-block {
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .portfolio-block:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+
+  .block-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .block-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--paper-warm);
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .linkedin-icon { color: #0a66c2; }
+  .github-icon   { color: var(--ink); }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .block-desc {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--ink-mid);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+  }
+
+  .block-desc a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: rgba(178, 34, 34, 0.3);
+    text-underline-offset: 3px;
+    transition: text-decoration-color var(--transition);
+  }
+
+  .block-desc a:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  /* ── Resume Button ── */
+  .resume-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    transition: background var(--transition), transform var(--transition);
+  }
+
+  .resume-btn:hover {
+    background: var(--accent);
+    color: white;
+    transform: translateY(-1px);
+  }
+
+  /* ── LinkedIn Button ── */
+  .linkedin-btn {
+    display: inline-block;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 2px;
+    transition: color var(--transition), border-color var(--transition);
+  }
+
+  .linkedin-btn:hover {
+    color: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  /* ── Repository Grid ── */
+  .repo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .repo-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    text-decoration: none;
+    transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+  }
+
+  .repo-card:hover {
+    border-color: var(--ink-ghost);
+    box-shadow: var(--shadow-card);
+    transform: translateY(-2px);
+  }
+
+  .repo-card-top {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .repo-icon {
+    color: var(--ink-ghost);
+    flex-shrink: 0;
+  }
+
+  .repo-name {
+    font-family: var(--font-ui);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .repo-desc {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    color: var(--ink-mid);
+    line-height: 1.5;
+    margin: 0 0 auto;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .repo-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.8rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .repo-lang {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    color: var(--ink-light);
+  }
+
+  .lang-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .repo-stars {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    color: var(--ink-light);
+  }
+
+  .empty-state {
+    font-style: italic;
+    color: var(--ink-ghost);
+  }
+
+  .empty-state a {
+    color: var(--accent);
+  }
+
+  /* ── Skills Grid ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-category {
+    padding: 1rem;
+    background: var(--paper-warm);
+    border-left: 3px solid var(--accent);
+  }
+
+  .skill-cat-title {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-light);
+    margin: 0 0 0.75rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .skill-tag {
+    display: inline-block;
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.3rem 0.7rem;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    color: var(--ink-mid);
+    transition: border-color var(--transition), color var(--transition);
+  }
+
+  .skill-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .repo-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .skills-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

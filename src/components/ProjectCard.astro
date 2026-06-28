@@ -1,0 +1,168 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	project: CollectionEntry<'projects'>;
+	variant?: 'featured' | 'secondary';
+}
+
+const { project, variant = 'featured' } = Astro.props;
+const { title, tagline, categories, description, date } = project.data;
+
+const formattedDate = new Date(date).toLocaleDateString('en-US', {
+	year: 'numeric',
+	month: 'short',
+});
+---
+
+<article class={`project-card project-card--${variant}`}>
+	<a href={`/work/${project.id}/`} class="project-card-link">
+		<div class="project-card-categories">
+			{categories.slice(0, 2).map((cat) => (
+				<span class="project-category">{cat}</span>
+			))}
+		</div>
+
+		<h3 class={`project-card-title project-card-title--${variant}`}>
+			{title}
+		</h3>
+
+		<p class="project-card-tagline">{tagline}</p>
+
+		<p class="project-card-description">{description}</p>
+
+		<div class="project-card-footer">
+			<span class="project-card-date">{formattedDate}</span>
+			<span class="project-card-arrow">→</span>
+		</div>
+	</a>
+</article>
+
+<style>
+	.project-card {
+		display: flex;
+		flex-direction: column;
+		text-decoration: none;
+		color: inherit;
+		transition: all var(--transition);
+	}
+
+	.project-card-link {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		text-decoration: none;
+		color: inherit;
+		transition: all var(--transition);
+	}
+
+	.project-card--featured {
+		padding: 1.5rem;
+		border: 1px solid var(--rule);
+		background-color: var(--paper-warm);
+	}
+
+	.project-card--featured:hover {
+		border-color: var(--accent);
+		box-shadow: var(--shadow-card);
+		background-color: var(--paper);
+	}
+
+	.project-card--secondary {
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--rule);
+	}
+
+	.project-card-categories {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-bottom: 0.8rem;
+	}
+
+	.project-category {
+		display: inline-block;
+		font-family: var(--font-ui);
+		font-size: 0.65rem;
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--accent);
+	}
+
+	.project-card-title {
+		margin-bottom: 0.5rem;
+		color: var(--ink);
+		transition: color var(--transition);
+		font-family: var(--font-display);
+		font-weight: 700;
+		line-height: 1.3;
+		letter-spacing: -0.01em;
+	}
+
+	.project-card-title--featured {
+		font-size: 1.5rem;
+	}
+
+	.project-card-title--secondary {
+		font-size: 1.25rem;
+	}
+
+	.project-card--featured:hover .project-card-title,
+	.project-card--secondary:hover .project-card-title {
+		color: var(--accent);
+	}
+
+	.project-card-tagline {
+		font-family: var(--font-body);
+		font-size: 0.95rem;
+		line-height: 1.5;
+		color: var(--ink-mid);
+		font-style: italic;
+		margin-bottom: 0.8rem;
+	}
+
+	.project-card-description {
+		font-family: var(--font-body);
+		font-size: 0.9rem;
+		line-height: 1.6;
+		color: var(--ink-light);
+		margin-bottom: auto;
+		margin-top: 0.5rem;
+	}
+
+	.project-card-footer {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-top: 1.2rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--rule);
+	}
+
+	.project-card--secondary .project-card-footer {
+		padding-top: 0;
+		border-top: none;
+	}
+
+	.project-card-date {
+		font-family: var(--font-ui);
+		font-size: 0.7rem;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--ink-ghost);
+	}
+
+	.project-card-arrow {
+		color: var(--accent);
+		opacity: 0;
+		transform: translateX(-4px);
+		transition: all var(--transition);
+	}
+
+	.project-card--featured:hover .project-card-arrow,
+	.project-card--secondary:hover .project-card-arrow {
+		opacity: 1;
+		transform: translateX(0);
+	}
+</style>
