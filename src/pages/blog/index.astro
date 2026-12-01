@@ -86,7 +86,7 @@ const posts = (await getCollection('blog')).sort(
 
   .page-header-rule {
     height: 3px;
-    background: #121212;
+    background: var(--ink);
     margin-bottom: 1.5rem;
   }
 
@@ -94,7 +94,7 @@ const posts = (await getCollection('blog')).sort(
     font-family: 'Playfair Display', Georgia, serif;
     font-size: clamp(2rem, 4vw, 3rem);
     font-weight: 900;
-    color: #121212;
+    color: var(--ink);
     letter-spacing: -0.02em;
     margin: 0 0 0.3em;
     line-height: 1;
@@ -103,7 +103,7 @@ const posts = (await getCollection('blog')).sort(
   .page-subtitle {
     font-family: 'Inter', sans-serif;
     font-size: 0.8rem;
-    color: #999;
+    color: var(--ink-ghost);
     letter-spacing: 0.04em;
     text-transform: uppercase;
     margin: 0;
@@ -164,18 +164,18 @@ const posts = (await getCollection('blog')).sort(
   }
 
   .post-title a {
-    color: #121212;
+    color: var(--ink);
     text-decoration: none;
     transition: color 0.2s;
   }
 
-  .post-title a:hover { color: #b22222; }
+  .post-title a:hover { color: var(--accent); }
 
   .post-desc {
     font-family: 'Source Serif 4', Georgia, serif;
     font-size: 0.92rem;
     line-height: 1.7;
-    color: #555;
+    color: var(--ink-mid);
     margin: 0 0 0.75rem;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -187,25 +187,25 @@ const posts = (await getCollection('blog')).sort(
   .article-meta {
     font-family: 'Inter', sans-serif;
     font-size: 0.72rem;
-    color: #999;
+    color: var(--ink-ghost);
     display: flex;
     align-items: center;
     gap: 0.4rem;
   }
 
-  .meta-dot { color: #ccc; }
+  .meta-dot { color: var(--rule); }
 
   /* Divider */
   .post-divider {
     height: 1px;
-    background: #e8e4dd;
+    background: var(--rule);
   }
 
   /* ---- Empty state ---- */
   .empty-state {
     text-align: center;
     padding: 6rem 0;
-    color: #999;
+    color: var(--ink-ghost);
     font-family: 'Source Serif 4', Georgia, serif;
     font-style: italic;
   }

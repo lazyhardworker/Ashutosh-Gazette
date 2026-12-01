@@ -33,12 +33,30 @@
   --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
 }
 
+/* ---- Dark Mode Tokens ---- */
+html.dark {
+  --ink:        #f3f0eb;
+  --ink-mid:    #cccccc;
+  --ink-light:  #999999;
+  --ink-ghost:  #666666;
+  --paper:      #121212;
+  --paper-warm: #1a1a1a;
+  --rule:       #333333;
+  --rule-dark:  #555555;
+  --accent:     #d4b886;
+  --accent-hover: #f5d6a6;
+  --highlight:  #3d301b;
+  --link:       #e0e0e0;
+}
+
 /* ---- Reset & Base ---- */
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
   font-size: 17px;
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  background-color: var(--paper);
 }
 
 body {
@@ -48,6 +66,7 @@ body {
   margin: 0;
   padding: 0;
   line-height: 1.75;
+  min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -199,8 +218,16 @@ pre > code {
   to   { opacity: 1; transform: translateY(0); }
 }
 
+/* Elements start hidden; JS adds .is-visible when they enter the viewport */
 .fade-up {
-  animation: fadeUp 0.55s ease both;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.fade-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* ---- Mobile ---- */
